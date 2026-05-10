@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digiedaw</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" onclick="pindahHalaman('beranda')">Digiedaw</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="nav-beranda" href="#" onclick="pindahHalaman('beranda')">Beranda Belajar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-upload" href="#" onclick="pindahHalaman('upload')">Upload Materi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-profil" href="#" onclick="pindahHalaman('profil')">Profil Saya</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        
+        <section id="halaman-beranda" class="halaman aktif fade-in">
+            <div class="p-4 mb-4 bg-light rounded-3 shadow-sm border">
+                <h2 class="fw-bold">Selamat Datang di Ruang Belajar!</h2>
+                <p class="fs-5 text-muted">Jelajahi rekomendasi materi terbaru atau bagikan pengetahuanmu.</p>
+            </div>
+            <h4 class="mb-3 border-bottom pb-2">Rekomendasi Materi</h4>
+            <div class="row" id="containerBeranda">
+                </div>
+        </section>
+
+        <section id="halaman-upload" class="halaman fade-in d-none">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                            <h4 id="formTitle">Buat Materi Baru</h4>
+                            <p class="text-muted">Isi form di bawah untuk membagikan materimu.</p>
+                        </div>
+                        <div class="card-body">
+                            <form id="formMateri">
+                                <input type="hidden" id="inputIdMateri">
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Kategori</label>
+                                        <select class="form-select" id="inputKategori">
+                                            <option value="">Pilih Kategori</option>
+                                            <option value="Kalkulus">Kalkulus</option>
+                                            <option value="Pemrograman Web">Pemrograman Web</option>
+                                            <option value="Pemrograman Permainan">Pemrograman Permainan</option>
+                                            <option value="Lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Gambar (Opsional)</label>
+                                        <input type="url" class="form-control" id="inputGambar" placeholder="https://link-gambar.com/img.jpg">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Judul Materi</label>
+                                    <input type="text" class="form-control" id="inputJudul" placeholder="Contoh: Kalkulus untuk anak SD">
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Isi / Penjelasan Materi</label>
+                                    <textarea class="form-control" id="inputIsi" rows="8" placeholder="Ketik isi materi di sini"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="btnSubmit">Upload Materi</button>
+                                <button type="button" class="btn btn-outline-danger w-100 mt-2 d-none py-2" id="btnBatal" onclick="batalEdit()">Batal Edit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="halaman-profil" class="halaman fade-in d-none">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-0 text-center p-4 sticky-top" style="top: 80px;">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxH6B--nlbqF1zIg4hk92WLicG2_d4a2KCzw&s" alt="Avatar" class="rounded-circle mx-auto mb-3" width="100">
+                        <h4 class="fw-bold">User</h4>
+                        <p class="text-muted mb-2">Pengguna Digiedaw</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2">
+                            <span class="badge bg-success fs-6" id="profilTotalMateri">0 Materi Diupload</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <h4 class="mb-3 border-bottom pb-2">Materi yang Saya Upload</h4>
+                    <div class="row" id="containerProfil">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="halaman-detail" class="halaman fade-in d-none">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <button class="btn btn-outline-secondary mb-3" onclick="pindahHalaman('beranda')">⬅ Kembali ke Beranda</button>
+                    <div class="card shadow-sm border-0">
+                        <img src="" id="detailGambar" class="card-img-top" alt="Cover Materi" style="height: 350px; object-fit: cover;">
+                        <div class="card-body p-4 p-md-5">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="badge bg-primary fs-6" id="detailKategori">Kategori</span>
+                                <span class="text-muted fw-bold">|</span>
+                                <small class="text-muted fw-bold">Ditulis oleh: <span id="detailAuthor">Author</span></small>
+                            </div>
+                            <h2 class="fw-bold mb-4" id="detailJudul">Judul Materi</h2>
+                            <hr class="mb-4">
+                            <div id="detailIsi" style="white-space: pre-line; line-height: 1.8; font-size: 1.1rem; text-align: justify;">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* Styling Umum */
+body {
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Kartu Materi di Beranda & Profil */
+.card-materi {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-materi:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important;
+}
+
+/* Gambar Cover Kartu */
+.materi-img {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+    background-color: #e9ecef;
+}
+
+/* Animasi Pindah Halaman */
+.fade-in {
+    animation: fadeInOpacity 0.4s ease-in-out;
+}
+
+@keyframes fadeInOpacity {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
